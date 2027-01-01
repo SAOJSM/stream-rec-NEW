@@ -4,7 +4,7 @@ WORKDIR /app
 COPY . .
 
 # Build using the repository's Gradle wrapper to keep versions consistent
-RUN chmod +x gradlew && ./gradlew :stream-rec:build -x test --no-daemon
+RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew :stream-rec:build -x test --no-daemon
 
 FROM debian:stable-slim
 WORKDIR /app
