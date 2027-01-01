@@ -8,10 +8,26 @@ services:
       - "12555:12555"
     environment:
       - TZ=Asia/Taipei
-      # Optional: override default login secret
+      # Optional: override default login secret (default: stream-rec)
       # - LOGIN_SECRET=your-secret
       # Optional: override download path inside container
-      # - DOWNLOAD_PATH=/app/data
+      - DOWNLOAD_PATH=/app/data
     volumes:
       - ./config:/app/config
       - ./data:/app/data
+
+  frontend:
+    image: streamrec/stream-rec-front:latest
+    container_name: stream-rec-frontend
+    restart: unless-stopped
+    ports:
+      - "15275:15275"
+    depends_on:
+      - stream-rec
+    environment:
+      - TZ=Asia/Taipei
+      - API_URL=http://stream-rec:12555/api
+      # Replace localhost with your server IP or domain if accessing remotely
+      - WS_API_URL=ws://localhost:12555/live/update
+      - NEXTAUTH_SECRET=change-this-to-a-random-secret
+      - NEXTAUTH_URL=http://localhost:15275/

@@ -355,10 +355,25 @@
     environment:
       - TZ=Asia/Taipei
       # - LOGIN_SECRET=your-secret
-      # - DOWNLOAD_PATH=/app/data
+      - DOWNLOAD_PATH=/app/data
     volumes:
       - ./config:/app/config
-      - ./data:/app/data</code></pre>
+      - ./data:/app/data
+
+  frontend:
+    image: streamrec/stream-rec-front:latest
+    container_name: stream-rec-frontend
+    restart: unless-stopped
+    ports:
+      - "15275:15275"
+    depends_on:
+      - stream-rec
+    environment:
+      - TZ=Asia/Taipei
+      - API_URL=http://stream-rec:12555/api
+      - WS_API_URL=ws://localhost:12555/live/update
+      - NEXTAUTH_SECRET=change-this-to-a-random-secret
+      - NEXTAUTH_URL=http://localhost:15275/</code></pre>
 
         <h3><span class="lang-zh">從原始碼建置（JDK 21）</span><span class="lang-en">Build from Source (JDK 21)</span></h3>
         <pre><code>git clone https://github.com/SAOJSM/stream-rec-NEW.git
