@@ -84,6 +84,8 @@ const credentialsProvider = credentials({
 })
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
+	trustHost: true,
+	secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
 	debug: process.env.NODE_ENV === "development",
 	providers: [credentialsProvider],
 	callbacks: {

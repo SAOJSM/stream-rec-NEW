@@ -29,5 +29,8 @@ services:
       - API_URL=http://stream-rec:12555/api
       # Replace localhost with your server IP or domain if accessing remotely
       - WS_API_URL=ws://localhost:12555/live/update
+      - AUTH_TRUST_HOST=true
+      - AUTH_SECRET=change-this-to-a-random-secret
       - NEXTAUTH_SECRET=change-this-to-a-random-secret
       - NEXTAUTH_URL=http://localhost:15275/
+      - AUTH_URL=http://localhost:15275/
