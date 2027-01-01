@@ -63,6 +63,10 @@ Requires **JDK 21** (uses the included Gradle wrapper):
 
 The runnable JAR will be generated at `stream-rec/build/libs/stream-rec.jar`.
 
+## Documentation
+
+Please refer to the [documentation site](https://saojsm.github.io/stream-rec-NEW/) (hosted on GitHub Pages) for deployment guides, environment variables, naming rules, post-processing actions, and migration notes.
+
 ## Contributing
 
 Issues and pull requests are welcome at [SAOJSM/stream-rec-NEW](https://github.com/SAOJSM/stream-rec-NEW).

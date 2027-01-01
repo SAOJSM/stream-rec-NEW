@@ -63,6 +63,10 @@ docker compose up -d
 
 建置完成後，可執行的 JAR 位於 `stream-rec/build/libs/stream-rec.jar`。
 
+## 說明文件
+
+請參閱 [說明文件網站](https://saojsm.github.io/stream-rec-NEW/)（透過 GitHub Pages 發布），取得部署指南、環境變數、檔名命名規則、後處理動作與版本遷移說明。
+
 ## 參與貢獻
 
 歡迎至 [SAOJSM/stream-rec-NEW](https://github.com/SAOJSM/stream-rec-NEW) 提交 Issue 或 Pull Request。
