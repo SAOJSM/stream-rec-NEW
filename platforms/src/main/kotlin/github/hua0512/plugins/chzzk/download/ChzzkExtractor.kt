@@ -75,7 +75,9 @@ class ChzzkExtractor(http: HttpClient, json: Json, override val url: String) : E
     val apiResult = getResponse("$LIVE_DETAIL_API/$channelId/live-detail")
     if (apiResult.isErr) return apiResult.asErr()
 
-    val body = runCatching { apiResult.unwrap().body<JsonObject>() }.getOrElse {
+    val body = kotlin.runCatching {
+      json.parseToJsonElement(apiResult.unwrap().bodyAsText()).jsonObject
+    }.getOrElse {
       return Err(ExtractorError.InvalidResponse("Failed to parse CHZZK live-detail response: ${it.message}"))
     }
     val content = body["content"]?.let { if (it is JsonObject) it else null } ?: return Ok(false)

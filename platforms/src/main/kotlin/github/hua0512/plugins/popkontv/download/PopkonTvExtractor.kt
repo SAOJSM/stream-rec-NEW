@@ -154,7 +154,9 @@ class PopkonTvExtractor(http: HttpClient, json: Json, override val url: String) 
     }
     if (watchRes.isErr) return watchRes.asErr()
 
-    val watchJson = runCatching { watchRes.unwrap().body<JsonObject>() }.getOrElse {
+    val watchJson = kotlin.runCatching {
+      json.parseToJsonElement(watchRes.unwrap().bodyAsText()).jsonObject
+    }.getOrElse {
       return Err(ExtractorError.InvalidResponse("Failed to parse PopkonTV watch response: ${it.message}"))
     }
     val statusCd = watchJson["statusCd"]?.jsonPrimitive?.contentOrNull

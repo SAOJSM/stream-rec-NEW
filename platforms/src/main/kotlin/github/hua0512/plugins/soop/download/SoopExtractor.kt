@@ -104,11 +104,13 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
       )
     }
     if (apiResult.isErr) return apiResult.asErr()
-    return runCatching {
-      apiResult.unwrap().body<JsonObject>()
-    }.mapError {
-      ExtractorError.InvalidResponse("Failed to parse SOOP player_live_api response: ${it.message}")
-    }
+    return kotlin.runCatching {
+      val text = apiResult.unwrap().bodyAsText()
+      json.parseToJsonElement(text).jsonObject
+    }.fold(
+      onSuccess = { Ok(it) },
+      onFailure = { Err(ExtractorError.InvalidResponse("Failed to parse SOOP player_live_api response: ${it.message}")) }
+    )
   }
 
   override suspend fun isLive(): Result<Boolean, ExtractorError> {
@@ -146,7 +148,9 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
       parameter("broad_key", "$broadNo-common-master-hls")
     }
     if (cdnRes.isErr) return cdnRes.asErr()
-    val cdnJson = runCatching { cdnRes.unwrap().body<JsonObject>() }.getOrElse {
+    val cdnJson = kotlin.runCatching {
+      json.parseToJsonElement(cdnRes.unwrap().bodyAsText()).jsonObject
+    }.getOrElse {
       return Err(ExtractorError.InvalidResponse("Failed to parse SOOP CDN response: ${it.message}"))
     }
     val viewUrl = cdnJson["view_url"]?.jsonPrimitive?.contentOrNull
