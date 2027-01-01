@@ -73,7 +73,7 @@ export function WebForm({ strings }: WebFormProps) {
 								<Select onValueChange={field.onChange} defaultValue={field.value}>
 									<FormControl>
 										<SelectTrigger>
-											<SelectValue placeholder='{Select a locale}' />
+											<SelectValue placeholder={strings.locale} />
 										</SelectTrigger>
 									</FormControl>
 									<SelectContent>

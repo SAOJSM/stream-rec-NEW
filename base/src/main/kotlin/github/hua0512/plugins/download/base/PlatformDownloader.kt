@@ -606,8 +606,14 @@ abstract class PlatformDownloader<T : DownloadConfig>(
 
     val outputFolder =
       (config.outputFolder?.nonEmptyOrNull() ?: throw FatalDownloadErrorException("Output folder is null")).run {
-        val str = if (endsWith(File.separator)) this else this + File.separator
-        str.replacePlaceholders(streamer.name, title)
+        val raw = if (endsWith(File.separator)) this else this + File.separator
+        val platformFolder = streamer.platform.name.lowercase()
+        val withPlatform = if (contains("{platform}") || trimEnd(File.separatorChar, '/').endsWith(platformFolder, ignoreCase = true)) {
+          raw
+        } else {
+          raw + platformFolder + File.separator
+        }
+        withPlatform.replacePlaceholders(streamer.name, title, platformFolder)
       }
     val sum = outputFolder + finalFileName
 
