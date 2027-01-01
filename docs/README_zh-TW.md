@@ -25,7 +25,7 @@
 |:----:|:----:|:----:|:---------|
 | Twitch | ✅ | ✅ | `https://www.twitch.tv/{room}` |
 | PandaTV | ✅ | ✅ | `https://www.pandalive.co.kr/play/{room}` |
-| SOOP | ✅ | ❌ | `https://play.sooplive.co.kr/{bjId}` |
+| SOOP | ✅ | ❌ | `https://play.sooplive.com/{bjId}` |
 | PopkonTV | ✅ | ❌ | `https://www.popkontv.com/live/view?castId={id}` 或 `.../channel/notices?mcid={id}` |
 | CHZZK | ✅ | ❌ | `https://chzzk.naver.com/live/{channelId}` |
 

@@ -1,1 +1,1 @@
-export const soopRegex = "(?:https?://)?(?:play|www|ch)\\.sooplive\\.co\\.kr/([^/?#]+)(?:/\\d+)?"
+export const soopRegex = "(?:https?://)?(?:play|www|ch)\\.sooplive\\.(?:com|co\\.kr)/([^/?#]+)(?:/\\d+)?"

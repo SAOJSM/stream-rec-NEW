@@ -46,17 +46,20 @@ import kotlinx.serialization.json.*
 class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Extractor(http, json) {
 
   companion object {
-    internal const val URL = "https://play.sooplive.co.kr"
-    internal const val URL_REGEX = """https?://(?:play|www|ch)\.sooplive\.co\.kr/([^/?#]+)(?:/(\d+))?(?:[?#].*)?"""
-    private const val PLAYER_LIVE_API = "https://live.sooplive.co.kr/afreeca/player_live_api.php"
-    private const val STREAM_ASSIGN_API = "https://livestream-manager.sooplive.co.kr/broad_stream_assign.html"
+    internal const val URL = "https://play.sooplive.com"
+    internal const val URL_REGEX = """https?://(?:play|www|ch)\.sooplive\.(?:com|co\.kr)/([^/?#]+)(?:/(\d+))?(?:[?#].*)?"""
   }
 
   override val regexPattern: Regex = URL_REGEX.toRegex()
 
   private var bjId: String = ""
   private var roomPassword: String = ""
+  private var domain: String = "sooplive.com"
   private var channelData: JsonObject? = null
+
+  private val baseUrl get() = "https://play.$domain"
+  private val playerLiveApi get() = "https://live.$domain/afreeca/player_live_api.php"
+  private val streamAssignApi get() = "https://livestream-manager.$domain/broad_stream_assign.html"
 
   init {
     platformHeaders[HttpHeaders.Origin] = URL
@@ -68,6 +71,9 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
     return super.match().andThen {
       val match = regexPattern.find(url) ?: return@andThen Err(ExtractorError.InvalidExtractionUrl)
       bjId = match.groupValues[1]
+      domain = if (url.contains("sooplive.co.kr")) "sooplive.co.kr" else "sooplive.com"
+      platformHeaders[HttpHeaders.Origin] = baseUrl
+      platformHeaders[HttpHeaders.Referrer] = "$baseUrl/"
       roomPassword = kotlin.runCatching { Url(url).parameters["pwd"].orEmpty() }.getOrDefault("")
       if (bjId.isEmpty()) {
         Err(ExtractorError.InvalidExtractionUrl)
@@ -78,7 +84,7 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
   }
 
   private suspend fun fetchPlayerLiveApi(type: String): Result<JsonObject, ExtractorError> {
-    val apiResult = postResponse("$PLAYER_LIVE_API?bjid=$bjId") {
+    val apiResult = postResponse("$playerLiveApi?bjid=$bjId") {
       contentType(ContentType.Application.FormUrlEncoded)
       setBody(
         FormDataContent(
@@ -118,7 +124,7 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
     val liveResult = isLive()
     if (liveResult.isErr) return liveResult.asErr()
     val live = liveResult.unwrap()
-    val mediaInfo = MediaInfo(URL, title = "", artist = "", coverUrl = "", artistImageUrl = "", live = live)
+    val mediaInfo = MediaInfo(baseUrl, title = "", artist = "", coverUrl = "", artistImageUrl = "", live = live)
     if (!live) return Ok(mediaInfo)
 
     val channel = channelData ?: return Err(ExtractorError.InvalidResponse("Missing SOOP channel data"))
@@ -126,17 +132,17 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
       ?: return Err(ExtractorError.InvalidResponse("Missing SOOP broadcast number (BNO)"))
     val bjNick = channel["BJNICK"]?.jsonPrimitive?.contentOrNull ?: bjId
     val title = channel["TITLE"]?.jsonPrimitive?.contentOrNull ?: ""
-    val coverUrl = "https://liveimg.sooplive.co.kr/m/$broadNo"
+    val coverUrl = "https://liveimg.$domain/m/$broadNo"
 
     val aidRes = fetchPlayerLiveApi("aid")
     if (aidRes.isErr) return aidRes.asErr()
     val aidToken = aidRes.unwrap()["CHANNEL"]?.jsonObject?.get("AID")?.jsonPrimitive?.contentOrNull
       ?: return Err(ExtractorError.InvalidResponse("Missing SOOP AID token"))
 
-    val cdnRes = getResponse(STREAM_ASSIGN_API) {
+    val cdnRes = getResponse(streamAssignApi) {
       parameter("return_type", "gcp_cdn")
       parameter("use_cors", "false")
-      parameter("cors_origin_url", "play.sooplive.co.kr")
+      parameter("cors_origin_url", "play.$domain")
       parameter("broad_key", "$broadNo-common-master-hls")
     }
     if (cdnRes.isErr) return cdnRes.asErr()
