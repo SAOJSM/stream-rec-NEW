@@ -46,6 +46,8 @@ docker run -d \
   --name stream-rec \
   -p 12555:12555 \
   -e TZ=Asia/Taipei \
+  -e DB_PATH=/app/config \
+  -e DOWNLOAD_PATH=/app/data \
   -e LOGIN_SECRET=your_secret_password \
   -v /path/to/config:/app/config \
   -v /path/to/data:/app/data \

@@ -10,6 +10,7 @@ services:
       - TZ=Asia/Taipei
       # Optional: override default login secret (default: stream-rec)
       # - LOGIN_SECRET=your-secret
+      - DB_PATH=/app/config
       - DOWNLOAD_PATH=/app/data
     volumes:
       - ./config:/app/config
