@@ -1,4 +1,5 @@
 import { ModeToggle } from "@/src/components/theme/mode-toggle"
+import { LocaleToggle } from "@/src/components/i18n/locale-toggle"
 import { SheetMenu } from "@/src/components/dashboard/sheet-menu"
 import { SidebarStrings } from "@/src/app/hooks/translations/use-sidebar-translations"
 
@@ -15,7 +16,8 @@ export function Navbar({ title, navStrings }: NavbarProps) {
 					<SheetMenu navStrings={navStrings} />
 					<h1 className='font-bold'>{title}</h1>
 				</div>
-				<div className='flex flex-1 items-center justify-end'>
+				<div className='flex flex-1 items-center justify-end space-x-2'>
+					<LocaleToggle />
 					<ModeToggle />
 				</div>
 				{/*<div className="flex flex-1 items-center justify-end">*/}

@@ -5,7 +5,6 @@ import { ContentLayout } from "@/src/components/dashboard/content-layout"
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
 	const t = useTranslations("SettingsPage")
-	const webT = useTranslations("WebSettingPage")
 
 	const sidebarNavItems = [
 		{
@@ -19,10 +18,6 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 		{
 			title: t("themeSettings"),
 			href: "/settings/appearance",
-		},
-		{
-			title: webT("title"),
-			href: "/settings/web",
 		},
 	]
 
