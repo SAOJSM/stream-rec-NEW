@@ -182,7 +182,7 @@ class DownloadPlatformService(
     if (downloader == null) {
       if (!streamerStates.containsKey(streamer.url)) {
         logger.debug("({}) streamer {} not found in any state", platform, streamer.url)
-        return
+        return@withLock
       }
       // Remove from active streamers if not downloading
       streamerStates.remove(streamer.url)
