@@ -68,7 +68,7 @@ class SoopExtractor(http: HttpClient, json: Json, override val url: String) : Ex
     return super.match().andThen {
       val match = regexPattern.find(url) ?: return@andThen Err(ExtractorError.InvalidExtractionUrl)
       bjId = match.groupValues[1]
-      roomPassword = runCatching { Url(url).parameters["pwd"].orEmpty() }.getOrDefault("")
+      roomPassword = kotlin.runCatching { Url(url).parameters["pwd"].orEmpty() }.getOrDefault("")
       if (bjId.isEmpty()) {
         Err(ExtractorError.InvalidExtractionUrl)
       } else {

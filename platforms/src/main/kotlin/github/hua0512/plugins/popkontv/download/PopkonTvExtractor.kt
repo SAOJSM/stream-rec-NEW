@@ -73,7 +73,7 @@ class PopkonTvExtractor(http: HttpClient, json: Json, override val url: String) 
   override fun match(): Result<String, ExtractorError> {
     anchorId = ""
     return super.match().andThen {
-      val parsed = runCatching { Url(url) }.getOrNull() ?: return@andThen Err(ExtractorError.InvalidExtractionUrl)
+      val parsed = kotlin.runCatching { Url(url) }.getOrNull() ?: return@andThen Err(ExtractorError.InvalidExtractionUrl)
       anchorId = parsed.parameters["mcid"]
         ?: parsed.parameters["castId"]
         ?: MC_PATH_REGEX.find(url)?.groupValues?.getOrNull(1)
@@ -98,7 +98,7 @@ class PopkonTvExtractor(http: HttpClient, json: Json, override val url: String) 
 
     anchorName = MC_NICK_REGEX.find(html)?.groupValues?.getOrNull(1) ?: anchorId
     val nextDataRaw = NEXT_DATA_REGEX.find(html)?.groupValues?.getOrNull(1) ?: return Ok(false)
-    val nextData = runCatching { json.parseToJsonElement(nextDataRaw).jsonObject }.getOrNull() ?: return Ok(false)
+    val nextData = kotlin.runCatching { json.parseToJsonElement(nextDataRaw).jsonObject }.getOrNull() ?: return Ok(false)
 
     val mcData = nextData["props"]?.jsonObject
       ?.get("pageProps")?.jsonObject
