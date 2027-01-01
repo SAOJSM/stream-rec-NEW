@@ -54,6 +54,9 @@ data class AppConfig(
   val deleteFilesAfterUpload: Boolean = false,
   val twitchConfig: TwitchConfigGlobal = TwitchConfigGlobal(),
   val pandaTvConfig: PandaTvConfigGlobal = PandaTvConfigGlobal(),
+  val soopConfig: SoopConfigGlobal = SoopConfigGlobal(),
+  val popkonTvConfig: PopkonTvConfigGlobal = PopkonTvConfigGlobal(),
+  val chzzkConfig: ChzzkConfigGlobal = ChzzkConfigGlobal(),
   val tlsVerification: Boolean = true,
 ) {
 
@@ -75,6 +78,9 @@ data class AppConfig(
     entity.deleteFilesAfterUpload,
     entity.twitchConfig,
     entity.pandaTvConfig,
+    entity.soopConfig,
+    entity.popkonTvConfig,
+    entity.chzzkConfig,
     entity.tlsVerification,
   )
 
@@ -97,6 +103,9 @@ data class AppConfig(
     deleteFilesAfterUpload,
     twitchConfig,
     pandaTvConfig,
+    soopConfig,
+    popkonTvConfig,
+    chzzkConfig,
     tlsVerification,
   )
 }

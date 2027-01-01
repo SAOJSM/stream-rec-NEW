@@ -59,3 +59,32 @@ data class PandaTvConfigGlobal(
   override val fetchDelay: Long? = 30,
   override val downloadCheckInterval: Long? = null,
 ) : GlobalPlatformConfig, PandaTvConfigDTO
+
+@Serializable
+data class SoopConfigGlobal(
+  override val partedDownloadRetry: Int? = 10,
+  override val cookies: String? = null,
+  override val quality: HlsQuality = HlsQuality.Source,
+  override val fetchDelay: Long? = 30,
+  override val downloadCheckInterval: Long? = null,
+) : GlobalPlatformConfig, SoopConfigDTO
+
+@Serializable
+data class PopkonTvConfigGlobal(
+  override val partedDownloadRetry: Int? = 10,
+  override val cookies: String? = null,
+  override val accessToken: String? = null,
+  override val partnerCode: String? = "P-00001",
+  override val quality: HlsQuality = HlsQuality.Source,
+  override val fetchDelay: Long? = 30,
+  override val downloadCheckInterval: Long? = null,
+) : GlobalPlatformConfig, PopkonTvConfigDTO
+
+@Serializable
+data class ChzzkConfigGlobal(
+  override val partedDownloadRetry: Int? = 10,
+  override val cookies: String? = null,
+  override val quality: HlsQuality = HlsQuality.Source,
+  override val fetchDelay: Long? = 30,
+  override val downloadCheckInterval: Long? = null,
+) : GlobalPlatformConfig, ChzzkConfigDTO

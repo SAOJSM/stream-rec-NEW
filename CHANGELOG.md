@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.0]
+
+### What's Changed
+
+* `feat(platforms)`: Added **SOOP** (`play.sooplive.co.kr`), **PopkonTV** (`popkontv.com`), and **CHZZK** (`chzzk.naver.com`) HLS live stream extractors, downloaders, DTOs, global/per-streamer configs, and Room database columns (`soopConfig`, `popkonTvConfig`, `chzzkConfig` with default `"{}"` in schema v15).
+* `fix(ci)`: Resolved Kotlin 2.5 `return@withLock` compile error in `DownloadPlatformService.kt` and enabled automatic GitHub Pages setup in `pages.yml`.
+* `docs`: Updated `README.md`, `docs/README_zh-TW.md`, and GitHub Pages documentation site (`docs/index.html`) for v0.9.0.
+
+### 變更內容
+
+* `feat(platforms)`：新增 **SOOP**（`play.sooplive.co.kr`）、**PopkonTV**（`popkontv.com`）與 **CHZZK**（`chzzk.naver.com`）的 HLS 直播解析器、下載器、DTO、全域與主播設定，並於 Room v15 新增對應欄位（`soopConfig`、`popkonTvConfig`、`chzzkConfig`）。
+* `fix(ci)`：修正 `DownloadPlatformService.kt` 的 Kotlin 2.5 `return@withLock` 編譯錯誤，並於 `pages.yml` 啟用自動建立 GitHub Pages。
+* `docs`：同步更新 `README.md`、`docs/README_zh-TW.md` 與 GitHub Pages 說明文件網站（`docs/index.html`）至 v0.9.0。
+
 ## [0.8.0]
 
 ### What's Changed

@@ -28,10 +28,17 @@ package github.hua0512.services
 
 import github.hua0512.app.App
 import github.hua0512.data.stream.StreamingPlatform
+import github.hua0512.plugins.chzzk.download.Chzzk
+import github.hua0512.plugins.chzzk.download.ChzzkExtractor
+import github.hua0512.plugins.danmu.base.NoDanmu
 import github.hua0512.plugins.download.base.IPlatformDownloaderFactory
 import github.hua0512.plugins.pandatv.danmu.PandaTvDanmu
 import github.hua0512.plugins.pandatv.download.PandaTv
 import github.hua0512.plugins.pandatv.download.PandaTvExtractor
+import github.hua0512.plugins.popkontv.download.PopkonTv
+import github.hua0512.plugins.popkontv.download.PopkonTvExtractor
+import github.hua0512.plugins.soop.download.Soop
+import github.hua0512.plugins.soop.download.SoopExtractor
 import github.hua0512.plugins.twitch.danmu.TwitchDanmu
 import github.hua0512.plugins.twitch.download.Twitch
 import github.hua0512.plugins.twitch.download.TwitchExtractor
@@ -47,6 +54,16 @@ object PlatformDownloaderFactory : IPlatformDownloaderFactory {
   override fun createDownloader(app: App, platform: StreamingPlatform, url: String) = when (platform) {
     StreamingPlatform.TWITCH -> Twitch(app, TwitchDanmu(app), TwitchExtractor(app.client, app.json, url))
     StreamingPlatform.PANDATV -> PandaTv(app, PandaTvDanmu(app), PandaTvExtractor(app.client, app.json, url))
+    StreamingPlatform.SOOP -> Soop(app, NoDanmu(app), SoopExtractor(app.client, app.json, url))
+    StreamingPlatform.POPKONTV -> PopkonTv(
+      app,
+      NoDanmu(app),
+      PopkonTvExtractor(app.client, app.json, url).apply {
+        accessToken = app.config.popkonTvConfig.accessToken
+        partnerCode = app.config.popkonTvConfig.partnerCode ?: "P-00001"
+      }
+    )
+    StreamingPlatform.CHZZK -> Chzzk(app, NoDanmu(app), ChzzkExtractor(app.client, app.json, url))
     else -> throw IllegalArgumentException("Platform not supported")
   }
 }

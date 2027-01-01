@@ -90,6 +90,36 @@ class Converters {
   }
 
   @TypeConverter
+  fun fromSoopGlobalConfig(value: String?): SoopConfigGlobal? {
+    return value?.let { json.decodeFromString(it) }
+  }
+
+  @TypeConverter
+  fun toSoopGlobalConfig(value: SoopConfigGlobal?): String? {
+    return value?.let { json.encodeToString(it) }
+  }
+
+  @TypeConverter
+  fun fromPopkonTvGlobalConfig(value: String?): PopkonTvConfigGlobal? {
+    return value?.let { json.decodeFromString(it) }
+  }
+
+  @TypeConverter
+  fun toPopkonTvGlobalConfig(value: PopkonTvConfigGlobal?): String? {
+    return value?.let { json.encodeToString(it) }
+  }
+
+  @TypeConverter
+  fun fromChzzkGlobalConfig(value: String?): ChzzkConfigGlobal? {
+    return value?.let { json.decodeFromString(it) }
+  }
+
+  @TypeConverter
+  fun toChzzkGlobalConfig(value: ChzzkConfigGlobal?): String? {
+    return value?.let { json.encodeToString(it) }
+  }
+
+  @TypeConverter
   fun fromDownloadConfig(value: String?): DownloadConfig? {
     return value?.let { json.decodeFromString(it) }
   }

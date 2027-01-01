@@ -135,4 +135,68 @@ sealed class DownloadConfig : DownloadConfigDTO {
       return quality?.hashCode() ?: 0
     }
   }
+
+  @Serializable
+  @SerialName("soop")
+  data class SoopDownloadConfig(
+    override val quality: HlsQuality? = null,
+  ) : DownloadConfig(), SoopConfigDTO {
+
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (javaClass != other?.javaClass) return false
+      other as SoopDownloadConfig
+      if (quality != other.quality) return false
+      return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+      return quality?.hashCode() ?: 0
+    }
+  }
+
+  @Serializable
+  @SerialName("popkontv")
+  data class PopkonTvDownloadConfig(
+    override val quality: HlsQuality? = null,
+    override val accessToken: String? = null,
+    override val partnerCode: String? = null,
+  ) : DownloadConfig(), PopkonTvConfigDTO {
+
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (javaClass != other?.javaClass) return false
+      other as PopkonTvDownloadConfig
+      if (quality != other.quality) return false
+      if (accessToken != other.accessToken) return false
+      if (partnerCode != other.partnerCode) return false
+      return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+      var result = quality?.hashCode() ?: 0
+      result = 31 * result + (accessToken?.hashCode() ?: 0)
+      result = 31 * result + (partnerCode?.hashCode() ?: 0)
+      return result
+    }
+  }
+
+  @Serializable
+  @SerialName("chzzk")
+  data class ChzzkDownloadConfig(
+    override val quality: HlsQuality? = null,
+  ) : DownloadConfig(), ChzzkConfigDTO {
+
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (javaClass != other?.javaClass) return false
+      other as ChzzkDownloadConfig
+      if (quality != other.quality) return false
+      return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+      return quality?.hashCode() ?: 0
+    }
+  }
 }

@@ -29,7 +29,10 @@ package github.hua0512.services
 import github.hua0512.app.App
 import github.hua0512.plugins.base.Extractor
 import github.hua0512.plugins.base.IExtractorFactory
+import github.hua0512.plugins.chzzk.download.ChzzkExtractor
 import github.hua0512.plugins.pandatv.download.PandaTvExtractor
+import github.hua0512.plugins.popkontv.download.PopkonTvExtractor
+import github.hua0512.plugins.soop.download.SoopExtractor
 import github.hua0512.plugins.twitch.download.TwitchExtractor
 import github.hua0512.utils.mainLogger
 import io.ktor.client.*
@@ -43,7 +46,15 @@ class ExtractorFactory(val app: App, val client: HttpClient, val json: Json) : I
 
   val extractors = mapOf<String, KClass<*>>(
     "www.pandalive.co" to PandaTvExtractor::class,
+    "www.pandalive.co.kr" to PandaTvExtractor::class,
     "www.twitch.tv" to TwitchExtractor::class,
+    "play.sooplive.co.kr" to SoopExtractor::class,
+    "www.sooplive.co.kr" to SoopExtractor::class,
+    "ch.sooplive.co.kr" to SoopExtractor::class,
+    "www.popkontv.com" to PopkonTvExtractor::class,
+    "popkontv.com" to PopkonTvExtractor::class,
+    "chzzk.naver.com" to ChzzkExtractor::class,
+    "www.chzzk.naver.com" to ChzzkExtractor::class,
   )
 
 
@@ -67,9 +78,14 @@ class ExtractorFactory(val app: App, val client: HttpClient, val json: Json) : I
    * Populates the extractor parameters based on the app configuration.
    */
   private fun Extractor.populateExtractorParams(): Extractor {
-    if (this is TwitchExtractor) {
-      // populate twitch extractor params
-      this.authToken = app.config.twitchConfig.authToken
+    when (this) {
+      is TwitchExtractor -> {
+        this.authToken = app.config.twitchConfig.authToken
+      }
+      is PopkonTvExtractor -> {
+        this.accessToken = app.config.popkonTvConfig.accessToken
+        this.partnerCode = app.config.popkonTvConfig.partnerCode ?: "P-00001"
+      }
     }
     return this
   }

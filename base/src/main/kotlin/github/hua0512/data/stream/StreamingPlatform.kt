@@ -33,6 +33,9 @@ package github.hua0512.data.stream
 enum class StreamingPlatform(val id: Int) {
   TWITCH(3),
   PANDATV(4),
+  SOOP(6),
+  POPKONTV(7),
+  CHZZK(8),
   UNKNOWN(Int.MAX_VALUE);
 
 

@@ -77,6 +77,20 @@ fun <T : DownloadConfig> T.fillDownloadConfig(
       quality = (streamerConfig as PandaTvConfigDTO).quality ?: appConfig.pandaTvConfig.quality,
     )
 
+    SOOP -> DownloadConfig.SoopDownloadConfig(
+      quality = (streamerConfig as SoopConfigDTO).quality ?: appConfig.soopConfig.quality,
+    )
+
+    POPKONTV -> DownloadConfig.PopkonTvDownloadConfig(
+      quality = (streamerConfig as PopkonTvConfigDTO).quality ?: appConfig.popkonTvConfig.quality,
+      accessToken = streamerConfig.accessToken ?: appConfig.popkonTvConfig.accessToken,
+      partnerCode = streamerConfig.partnerCode ?: appConfig.popkonTvConfig.partnerCode,
+    )
+
+    CHZZK -> DownloadConfig.ChzzkDownloadConfig(
+      quality = (streamerConfig as ChzzkConfigDTO).quality ?: appConfig.chzzkConfig.quality,
+    )
+
     UNKNOWN -> throw UnsupportedOperationException("Platform not supported")
   } as T
 
@@ -123,5 +137,8 @@ private fun DownloadConfig.applyCommonFields(
 fun StreamingPlatform.globalConfig(config: AppConfig): GlobalPlatformConfig = when (this) {
   TWITCH -> config.twitchConfig
   PANDATV -> config.pandaTvConfig
+  SOOP -> config.soopConfig
+  POPKONTV -> config.popkonTvConfig
+  CHZZK -> config.chzzkConfig
   else -> throw UnsupportedOperationException("Platform not supported")
 }

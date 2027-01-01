@@ -25,7 +25,12 @@ This repository (`SAOJSM/stream-rec-NEW`) maintains a streamlined fork focused o
 |:--------:|:---------:|:-----:|:-----------|
 | Twitch   | ✅ | ✅ | `https://www.twitch.tv/{room}` |
 | PandaTV  | ✅ | ✅ | `https://www.pandalive.co.kr/play/{room}` |
+| SOOP     | ✅ | ❌ | `https://play.sooplive.co.kr/{bjId}` |
+| PopkonTV | ✅ | ❌ | `https://www.popkontv.com/live/view?castId={id}` or `.../channel/notices?mcid={id}` |
+| CHZZK    | ✅ | ❌ | `https://chzzk.naver.com/live/{channelId}` |
 
+> **Changes in v0.9.0:** Added support for **SOOP**, **PopkonTV**, and **CHZZK** live stream recording (HLS).
+>
 > **Changes in v0.8.0:**
 > - Removed support for Chinese streaming platforms (Douyin, Douyu, Huya, Weibo) and their platform-specific dependencies (`tars-core`, `protobuf`, `nashorn-core`, `strev`).
 > - Removed built-in Rclone uploader support (`RcloneUploader`, `RcloneAction`, `RcloneConfig`, and Docker `rclone` package).

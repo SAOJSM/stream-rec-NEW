@@ -25,7 +25,12 @@
 |:----:|:----:|:----:|:---------|
 | Twitch | ✅ | ✅ | `https://www.twitch.tv/{room}` |
 | PandaTV | ✅ | ✅ | `https://www.pandalive.co.kr/play/{room}` |
+| SOOP | ✅ | ❌ | `https://play.sooplive.co.kr/{bjId}` |
+| PopkonTV | ✅ | ❌ | `https://www.popkontv.com/live/view?castId={id}` 或 `.../channel/notices?mcid={id}` |
+| CHZZK | ✅ | ❌ | `https://chzzk.naver.com/live/{channelId}` |
 
+> **v0.9.0 新增支援：** **SOOP**、**PopkonTV** 與 **CHZZK** 直播錄製（HLS）。
+>
 > **v0.8.0 重要變更：**
 > - 移除中國直播平台（抖音、斗魚、虎牙、微博直播）支援與相關程式碼及專用依賴（`tars-core`、`protobuf`、`nashorn-core`、`strev`）。
 > - 移除內建 Rclone 上傳功能（`RcloneUploader`、`RcloneAction`、`RcloneConfig` 與 Docker 中的 `rclone` 套件）。

@@ -72,6 +72,12 @@ data class AppConfigEntity(
   val twitchConfig: TwitchConfigGlobal = TwitchConfigGlobal(),
   @ColumnInfo(name = "pandaTvConfig")
   val pandaTvConfig: PandaTvConfigGlobal = PandaTvConfigGlobal(),
+  @ColumnInfo(name = "soopConfig", defaultValue = "{}")
+  val soopConfig: SoopConfigGlobal = SoopConfigGlobal(),
+  @ColumnInfo(name = "popkonTvConfig", defaultValue = "{}")
+  val popkonTvConfig: PopkonTvConfigGlobal = PopkonTvConfigGlobal(),
+  @ColumnInfo(name = "chzzkConfig", defaultValue = "{}")
+  val chzzkConfig: ChzzkConfigGlobal = ChzzkConfigGlobal(),
   @ColumnInfo(name = "tlsVerification", defaultValue = "1")
   val tlsVerification: Boolean = true,
 )
