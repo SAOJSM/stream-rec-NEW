@@ -1,0 +1,575 @@
+{
+	"Locales": {
+		"zh": "簡體中文",
+		"en": "英語"
+	},
+	"Dashboard": {
+		"title": "控制面板",
+		"streamers": "主播列表",
+		"status": "{status, select, recording {錄製中} notRecording {不在錄製} other {已禁用}}"
+	},
+	"Stats": {
+		"downloadMessage": "{date, select, 0 {本週} 2 {今年} 1 {本月} other {自定義日期}}下載數量",
+		"uploadMessage": "{date, select, 0 {本週} 2 {今年} 1 {本月} other {自定義日期}}上傳數量",
+		"relativeMessage": "相對於上一{date, select, 0 {周} 2 {年} 1 {月} other {日}}"
+	},
+	"StreamerData": {
+		"state": "{state, select, 0 {未直播} 1 {直播中} 2 {超出時間} 3 {檢測中} 4 {錯誤} 5 {已禁用} 6 {已登出} 7 {空間不足} other {已禁用}}",
+		"noStreamsYet": "暫無直播",
+		"template": "模板",
+		"name": "名稱",
+		"url": "直播連結",
+		"startTime": "錄製開始時間",
+		"endTime": "錄製結束時間"
+	},
+	"streamer": {
+		"form": {
+			"fields": {
+				"enableScheduling": {
+					"label": "啟用定時錄製"
+				},
+				"startTime": {
+					"label": "開始時間",
+					"tooltip": "設定錄製開始時間。如果留空，則隨時可以開始錄製。"
+				},
+				"endTime": {
+					"label": "結束時間",
+					"tooltip": "設定自動停止錄製的時間。如果留空，錄製將持續到直播結束。"
+				}
+			},
+			"overnightSchedule": "該計劃將跨夜執行，並在第二天停止。",
+			"template": {
+				"default": "選擇一個模板",
+				"search": "搜尋模板",
+				"description": "選擇一個模板，工具將會使用這個模板的引數進行錄製直播。",
+				"noTemplate": "沒有找到模板",
+				"doNotUseTemplate": "不使用模板"
+			},
+			"asTemplate": {
+				"label": "作為模板",
+				"description": "是否作為模板"
+			},
+			"name": {
+				"description": "主播名稱"
+			},
+			"url": {
+				"description": "直播連結格式"
+			},
+			"enabledRecording": {
+				"label": "啟用錄製",
+				"description": "是否啟用錄製"
+			},
+			"streamerOnlyOptions": "主播專屬選項",
+			"alert": {
+				"title": "請注意！",
+				"overrideDescription": "以下配置將會覆蓋全域性配置，每項配置預設都為空。"
+			},
+			"platformSpecificOptions": "平臺專屬選項",
+			"defaultDownloadOptions": "預設下載選項",
+			"callbackOptions": "回撥選項",
+			"save": "儲存"
+		}
+	},
+	"Sidebar": {
+		"dashboard": "控制面板",
+		"streamers": "主播列表",
+		"settings": "設定",
+		"uploads": "上傳列表",
+		"records": "錄播列表",
+		"users": "使用者",
+		"serverInfo": "伺服器資訊",
+		"logout": "退出登入",
+		"playground": "解析器"
+	},
+	"StreamersPage": {
+		"title": "主播列表",
+		"addStreamer": "新增主播"
+	},
+	"NewStreamerPage": {
+		"title": "新增主播",
+		"description": "新增一個新的主播"
+	},
+	"EditStreamerPage": {
+		"title": "編輯主播"
+	},
+	"Metadata": {
+		"title": "Stream-rec"
+	},
+	"Themes": {
+		"light": "白天模式",
+		"dark": "夜間模式"
+	},
+	"Toast": {
+		"submitMessage": "你已提交以下內容：",
+		"submitErrorMessage": "提交失敗："
+	},
+	"Platform": {
+		"twitch": "Twitch",
+		"pandatv": "PandaTV",
+		"soop": "SOOP",
+		"popkontv": "PopkonTV",
+		"chzzk": "CHZZK"
+	},
+	"Command": {
+		"title": "命令",
+		"program": "程式",
+		"programDescription": "請填寫程式，列如 ：sh",
+		"arguments": "引數",
+		"argumentsDescription": "請填寫引數，列如：-c 'echo hello world'",
+		"addArgument": "新增引數",
+		"removeArgument": "刪除引數"
+	},
+	"MoveAction": {
+		"title": "移動檔案",
+		"destination": "目標檔案",
+		"destinationDescription": "目標檔案路徑",
+		"destinationDefault": "請輸入目標檔案路徑"
+	},
+	"CopyAction": {
+		"title": "複製檔案",
+		"destination": "目標檔案",
+		"destinationDescription": "目標檔案路徑",
+		"destinationDefault": "請輸入目標檔案路徑"
+	},
+	"RemoveAction": {
+		"title": "刪除檔案"
+	},
+	"SettingsPage": {
+		"title": "設定",
+		"globalSettings": "全域性設定",
+		"globalSettingsDescription": "關於Stream-rec的全域性設定",
+		"globalSettingsAlert": "請注意！",
+		"globalSettingsAlertDescription": "更改此設定可能需要重啟Stream-rec",
+		"platformSettings": "全域性平臺設定",
+		"platformSettingsDescription": "關於每個平臺的各種設定",
+		"themeSettings": "主題設定",
+		"themeSettingsDescription": "一些主題設定",
+		"themeSettingsFont": "字型",
+		"themeSettingsFontDescription": "選擇一個字型",
+		"themeSettingsTheme": "主題",
+		"themeSettingsThemeDescription": "選擇一個主題",
+		"save": "儲存設定"
+	},
+	"WebSettingPage": {
+		"title": "網頁設定",
+		"locale": "語言",
+		"localeDescription": "選擇一個語言"
+	},
+	"GlobalPlatformConfig": {
+		"part": "分段下載延遲",
+		"partDescription": "分段下載延遲，單位秒。 <important>請注意：分段下載延遲過低可能導致錄製失敗/被平臺ban</important>",
+		"cookieTitle": "Cookies 字串",
+		"cookieDescription": "請直接複製貼上，無效cookies將自動剔除。",
+		"downloadCheckIntervalTitle": "平臺開播檢查間隔",
+		"downloadCheckIntervalDescription": "開播檢查間隔，單位秒。留空則使用全域性設定",
+		"fetchDelayTitle": "平臺檢測延遲（實驗性）",
+		"fetchDelayDescription": "平臺輪詢檢測時間，單位秒"
+	},
+	"Twitch": {
+		"platform": "Twitch",
+		"quality": "優先錄製畫質",
+		"qualityDescription": "選擇一個畫質，工具將會嘗試錄製低於等於這個畫質的流。",
+		"qualityPlaceholder": "請選擇一個畫質",
+		"authToken": "OAuth Token",
+		"authTokenPlaceholder": "請填寫Cookies auth-token值",
+		"authTokenDescription": "Twitch Auth Token，用於錄製Twitch直播間。 <important>請注意：Auth Token必須存在，否則錄製失敗</important>",
+		"cookieDescription": "請直接複製貼上，無效cookies將自動剔除，非必填。 <important>請注意：為了避免風控，建議使用小號的cookies。</important>",
+		"skipAds": "跳過廣告(實驗性)",
+		"skipAdsDescription": "使用Streamlink --twitch-disable-ads引數<important>請注意：該功能只支援原畫設定</important>",
+		"ttvProxyPlaylist": "ttvlol代理伺服器地址",
+		"ttvProxyPlaylistDescription": "ttvlol代理伺服器地址，請使用','分開",
+		"ttvProxyPlaylistPlaceholder": "請填寫ttvlol代理伺服器地址",
+		"ttvProxyPlaylistExclude": "ttvlol頻道排除列表",
+		"ttvProxyPlaylistExcludeDescription": "用於排除不需要代理的頻道，請使用','分開",
+		"ttvProxyPlaylistExcludePlaceholder": "請填寫ttvlol頻道排除列表",
+		"ttvProxyPlaylistFallback": "退回Twitch伺服器",
+		"ttvProxyPlaylistFallbackDescription": "ttvlol代理失敗後是否退回官方伺服器"
+	},
+	"TwitchQualities": {
+		"origin": {
+			"id": "best",
+			"name": "原畫"
+		},
+		"1080p": {
+			"id": "1080p",
+			"name": "1080p"
+		},
+		"720p": {
+			"id": "720p",
+			"name": "720p"
+		},
+		"480p": {
+			"id": "480p",
+			"name": "480p"
+		},
+		"360p": {
+			"id": "360p",
+			"name": "360p"
+		},
+		"160p": {
+			"id": "160p",
+			"name": "160p"
+		},
+		"audio_only": {
+			"id": "audio_only",
+			"name": "音訊"
+		}
+	},
+	"PandaTv": {
+		"platform": "PandaTV",
+		"quality": "優先錄製畫質",
+		"qualityDescription": "選擇一個畫質，工具將會嘗試錄製低於等於這個畫質的流。",
+		"qualityPlaceholder": "請選擇一個畫質",
+		"cookieDescription": "請直接複製貼上，無效cookies將自動剔除，用於錄製18+ PandaTV直播間，非必填。 <important>請注意：為了避免風控，建議使用小號的cookies。</important>"
+	},
+	"PandaTvQualities": {
+		"origin": {
+			"id": "best",
+			"name": "原畫"
+		},
+		"1080p": {
+			"id": "1080p",
+			"name": "1080p"
+		},
+		"720p": {
+			"id": "720p",
+			"name": "720p"
+		},
+		"480p": {
+			"id": "480p",
+			"name": "480p"
+		},
+		"360p": {
+			"id": "360p",
+			"name": "360p"
+		},
+		"160p": {
+			"id": "160p",
+			"name": "160p"
+		}
+	},
+	"BaseDownloadConfigs": {
+		"danmu": "下載彈幕",
+		"danmuDescription": "是否下載彈幕，預設跟隨全域性設定。",
+		"cookieString": "Cookies 字串",
+		"cookiesDescription": "Cookies字串，用於錄製直播間，預設跟隨全域性平臺設定",
+		"outputFolder": "下載資料夾",
+		"outputFolderDescription": "錄播檔案的輸出資料夾，預設跟隨全域性設定， 可使用以下佔用符: ",
+		"outputFolderPlaceholderDescription": "'{title}' 直播標題\n'{streamer}' 主播名稱\n%Y 年\n%m 月\n%d 天\n%H 小時\n%M 分鐘\n%S 秒",
+		"outputFilename": "下載檔名格式",
+		"outputFilenameDescription": "錄播檔案的輸出檔名格式， 支援佔用符，預設跟隨全域性設定。 <important>請不要填寫字尾名，請保持唯一性</important>",
+		"outputFormat": "下載檔案格式",
+		"outputFormatDescription": "錄播影片檔案格式，預設跟隨全域性設定。<important>請根據需求選擇合理的影片格式</important>",
+		"maxBitrate": "最大錄製位元速率",
+		"maxBitrateDescription": "選擇一個位元速率，工具將會嘗試錄製低於等於這個位元速率的流，預設跟隨全域性平臺設定。"
+	},
+	"CallbacksConfigs": {
+		"alert": "請注意！",
+		"alertDescription": "以下回撥命令將在非同步執行，不會阻塞錄製流程。每個回撥將等待上一個回撥結束後執行。",
+		"onPartedDownload": "分段下載完成後回撥",
+		"onPartedDownloadDescription": "將會在分段下載完成後執行",
+		"onStreamEnded": "下播後回撥",
+		"onStreamEndedDescription": "將會在檢測主播下播後執行。執行命令前請確保分段下載回撥已結束。",
+		"newAction": "新建回撥",
+		"newActionDescription": "新增新事件回撥",
+		"actionType": "回撥型別",
+		"actionTypeDescription": "選擇一個回撥型別",
+		"actionSelectPlaceholder": "選擇一個回撥型別",
+		"actionState": "回撥狀態",
+		"actionStateDescription": "是否啟用回撥",
+		"cancel": "取消",
+		"save": "儲存"
+	},
+	"GlobalSettings": {
+		"engine": "下載引擎",
+		"engineDescription": "選擇一個下載引擎，工具將會使用這個引擎下載流。預設為ffmpeg。 <important>請根據需求選擇合適的下載引擎，並檢視文件中每個引擎的特點。</important>",
+		"danmu": "下載彈幕",
+		"danmuDescription": "是否下載彈幕，預設關閉。彈幕檔案為XML格式。",
+		"deleteFiles": "下載完成後刪除檔案",
+		"deleteFilesDescription": "錄播片段下載完成後自動刪除檔案，預設開啟。 <important>請注意：該選項只有主播回撥為空時才有效</important>",
+		"outputFolder": "下載資料夾",
+		"outputFolderDescription": "錄播檔案的輸出資料夾，可使用以下佔用符:",
+		"outputFolderPlaceholderDescription": "'{title}' 直播標題\n'{streamer}' 主播名稱\n'{platform}' 平臺名稱\n%Y 年\n%m 月\n%d 天\n%H 小時\n%M 分鐘\n%S 秒",
+		"outputFilename": "下載檔名格式",
+		"outputFilenameDescription": "錄播檔案的輸出檔名格式， 支援佔用符。 <important>請不要填寫字尾名，請保持唯一性</important>",
+		"outputFormat": "下載檔案格式",
+		"outputFormatDescription": "錄播影片檔案格式，預設為flv。<important>請根據需求選擇合理的影片格式</important>",
+		"minPart": "最小分段大小",
+		"minPartDescription": "最小分段大小, 預設為20MB。 小於這個大小的分段將會被刪除",
+		"minPartDefault": "10",
+		"maxPart": "最大分段大小",
+		"maxPartDescription": "最大分段大小，預設為2.5GB。 大於這個大小的分段將會被分割",
+		"maxPartDefault": "50",
+		"maxPartDuration": "最大分段時長",
+		"maxPartDurationDescription": "最大分段時長，預設未設定。 大於這個時長的分段將會被分割",
+		"maxPartDurationDefault": "0",
+		"maxConcurrentDownload": "最大併發下載數",
+		"maxConcurrentDownloadDescription": "最大併發下載數，預設為5。 <important>請適當根據主播數量和網路情況調整此值</important>",
+		"maxConcurrentUpload": "最大併發上傳數",
+		"maxConcurrentUploadDescription": "最大併發上傳數，預設為3。 <important>請適當根據主播數量和網路情況調整此值</important>",
+		"downloadRetryDelay": "下播檢查延遲",
+		"downloadRetryDelayDescription": "下播檢查延遲，單位秒，預設為10秒。適當增加此值可以減少偽下播狀態。",
+		"downloadCheckInterval": "開播檢查間隔",
+		"downloadCheckIntervalDescription": "開播檢查間隔，單位秒，預設為60秒。適當增加此值可以減少平臺api頻繁的問題。",
+		"maxDownloadRetries": "下播檢查次數",
+		"maxDownloadRetriesDescription": "最大下播檢查次數， 預設為3次。 主播下播後，工具將會重試，然後檢查直播間是否真的下播。適當增加此值可以減少偽下播狀態。",
+		"useBuiltInSegmenter": "使用FFmpeg分段",
+		"useBuiltInSegmenterDescription": "開啟此選項將使用FFmpeg -f segment分段， 減少直播平臺API呼叫，實現無損分段。",
+		"useBuiltInSegmenterNote": "注意事件：",
+		"useBuiltInSegmenterNoteDescription": "* 開啟後只能使用時長分段，無法使用大小分段\n* 開啟後無法及時更新主播標題\n* 開啟後無法檢視主播當前下載位元速率\n* 使用該選項時請使用時間戳檔名格式",
+		"exitOnDownloadError": "下載錯誤時退出（實驗性）",
+		"exitOnDownloadErrorDescription": "開啟後，FFmpeg在遇到解析度更改時會丟擲錯誤<important>開啟後將使用雙倍的網路，CPU，RAM資源</important>",
+		"enableFixFlvTitle": "啟用修復FLV",
+		"enableFixFlvDescription": "開啟後將嘗試修復FLV檔案， 在引數變化時分段FLV檔案。 <important>請注意：該選項需要更多的CPU和RAM資源</important>",
+		"enableFlvDuplicateTagFilteringTitle": "啟用FLV重複標籤過濾",
+		"enableFlvDuplicateTagFilteringDescription": "開啟後將嘗試過濾FLV檔案中重複的標籤。",
+		"combineHlsFiles": "合併HLS檔案",
+		"combineHlsFilesDescription": "開啟後將會嘗試合併HLS檔案， 預設關閉。",
+		"tlsVerification": "TLS 驗證",
+		"tlsVerificationDescription": "啟用 TLS 驗證。預設開啟。"
+	},
+	"TableToolbar": {
+		"searchPlaceholder": "搜尋{search}...",
+		"dateRange": "日期範圍",
+		"filter": "過濾",
+		"clearFilters": "重置",
+		"asc": "升序",
+		"desc": "降序",
+		"hide": "隱藏",
+		"viewOptions": "檢視選項",
+		"toggleColumns": "是否隱藏列",
+		"noResults": "沒有找到結果",
+		"selectedItems": "已選 {count} 項"
+	},
+	"Pagination": {
+		"selectedMessage": "已選 {selectedCount} / {totalCount}",
+		"rowsPerPage": "每頁行數",
+		"pageMessage": "第 {page, number}頁， 總共{totalPages,number}頁",
+		"goToFirst": "第一頁",
+		"goToPrev": "上一頁",
+		"goToNext": "下一頁",
+		"goToLast": "最後一頁"
+	},
+	"Actions": {
+		"actions": "操作",
+		"openMenu": "開啟選單",
+		"cancel": "取消",
+		"delete": "刪除",
+		"deleting": "刪除中...",
+		"deleted": "已刪除！",
+		"deleteError": "刪除失敗",
+		"deleteConfirmation": "你確定要刪除嗎？",
+		"deleteConfirmationDescription": "此操作不可逆，將刪除 {count} 項",
+		"deleteLocalFiles": "同時刪除本地檔案",
+		"deleteLocalFilesConfirm": "您是否也要刪除本地檔案？",
+		"retry": "重試",
+		"retrying": "重試中...",
+		"retried": "已重試！",
+		"retryError": "重試失敗",
+		"watch": "觀看",
+		"download": "下載"
+	},
+	"UploadsPage": {
+		"title": "上傳列表",
+		"viewUploadDetails": "檢視上傳詳情",
+		"viewStreamDetails": "檢視直播詳情",
+		"viewStreamerDetails": "檢視主播詳情"
+	},
+	"UploadDetails": {
+		"title": "上傳詳情"
+	},
+	"UploadData": {
+		"id": "Id",
+		"streamer": "主播",
+		"streamTitle": "直播標題",
+		"filePath": "檔案路徑",
+		"uploadTime": "上傳時間",
+		"uploadPlatform": "上傳平臺",
+		"uploadResults": "上傳結果",
+		"status": "上傳狀態",
+		"success": "成功",
+		"failed": "失敗"
+	},
+	"UploadColumns": {
+		"id": {
+			"key": "id",
+			"value": "Id"
+		},
+		"streamer": {
+			"key": "streamer",
+			"value": "主播"
+		},
+		"streamTitle": {
+			"key": "streamTitle",
+			"value": "直播標題"
+		},
+		"filePath": {
+			"key": "filePath",
+			"value": "檔案路徑"
+		},
+		"uploadPlatform": {
+			"key": "uploadPlatform",
+			"value": "上傳平臺"
+		},
+		"status": {
+			"key": "status",
+			"value": "上傳狀態"
+		}
+	},
+	"UploadStates": {
+		"notStarted": "未開始",
+		"uploading": "上傳中",
+		"uploaded": "已上傳",
+		"retrying": "重試中",
+		"failed": "上傳失敗"
+	},
+	"RecordsPage": {
+		"title": "錄播列表",
+		"viewUploadDetails": "檢視上傳詳情",
+		"viewStreamDetails": "檢視直播詳情",
+		"viewStreamerDetails": "檢視主播詳情"
+	},
+	"RecordColumns": {
+		"id": {
+			"key": "id",
+			"value": "Id"
+		},
+		"streamer": {
+			"key": "streamerName",
+			"value": "主播"
+		},
+		"title": {
+			"key": "title",
+			"value": "直播標題"
+		},
+		"filePath": {
+			"key": "outputFilePath",
+			"value": "檔案路徑"
+		},
+		"danmuFilePath": {
+			"key": "danmuFilePath",
+			"value": "彈幕檔案路徑"
+		},
+		"fileSize": {
+			"key": "outputFileSize",
+			"value": "檔案大小"
+		},
+		"dateStart": {
+			"key": "dateStart",
+			"value": "開始錄製時間"
+		},
+		"dateEnd": {
+			"key": "dateEnd",
+			"value": "停止錄製時間"
+		}
+	},
+	"RecordData": {
+		"id": "Id",
+		"streamer": "主播",
+		"title": "直播標題",
+		"filePath": "檔案路徑",
+		"fileSize": "檔案大小",
+		"danmuFilePath": "彈幕檔案路徑",
+		"dateStart": "開始錄製時間",
+		"dateEnd": "停止錄製時間"
+	},
+	"RecordDetails": {
+		"title": "錄播詳情"
+	},
+	"TimeUnit": {
+		"seconds": "秒",
+		"minutes": "分鐘",
+		"hours": "小時",
+		"days": "天"
+	},
+	"LoginPage": {
+		"title": "歡迎回來",
+		"description": "請輸入你的使用者名稱和密碼",
+		"username": "使用者名稱",
+		"usernamePlaceholder": "請輸入你的使用者名稱",
+		"password": "密碼",
+		"passwordPlaceholder": "請輸入你的密碼",
+		"signIn": "登入",
+		"rememberMe": "記住我",
+		"forgotPassword": "忘記密碼？",
+		"recoverPasswordSuccess": "使用者密碼已列印到伺服器控制檯",
+		"loginError": "登入失敗",
+		"loginSuccess": "登入成功",
+		"logout": "退出登入"
+	},
+	"ResetPasswordPage": {
+		"title": "重置密碼",
+		"currentPassword": "當前密碼",
+		"currentPasswordPlaceholder": "請輸入你的當前密碼",
+		"newPassword": "新密碼",
+		"newPasswordPlaceholder": "請輸入你的新密碼",
+		"confirmPassword": "確認密碼",
+		"confirmPasswordPlaceholder": "請再次輸入你的新密碼",
+		"resetPassword": "重置密碼",
+		"resetPasswordSuccess": "密碼重置成功",
+		"resetPasswordError": "密碼重置失敗",
+		"passwordNotMatch": "兩次密碼不一致",
+		"confirm": "確認"
+	},
+	"OpenVideoContextMenu": {
+		"download": "下載",
+		"openWith": "使用{player}播放"
+	},
+	"ServerInfoPage": {
+		"title": "伺服器資訊",
+		"currentVersionNotSupported": "應用版本過低，WebUI可能無法正常工作，請更新應用版本",
+		"operatingSystem": "作業系統",
+		"osName": "名稱",
+		"osVersion": "版本",
+		"osArch": "架構",
+		"javaEnvironment": "Java 環境",
+		"javaVersion": "版本",
+		"javaVendor": "供應商",
+		"applicationVersion": "應用版本",
+		"versionName": "版本名稱",
+		"versionCode": "版本號",
+		"docker": "Docker",
+		"gitInformation": "Git 資訊",
+		"commitHash": "提交雜湊"
+	},
+	"PlaygroundPage": {
+		"title": "解析器",
+		"enterUrl": "請輸入連結",
+		"submit": "提交"
+	},
+	"Errors": {
+		"error": "錯誤",
+		"serviceUnavailable": "服務暫時不可用，請稍後再試。",
+		"networkError": "無法連線到伺服器，請檢查網路連線。",
+		"serverError": "發生錯誤（錯誤程式碼：{code}）。{message}",
+		"goBack": "返回"
+	},
+	"Soop": {
+		"platform": "SOOP",
+		"quality": "優先錄製畫質",
+		"qualityDescription": "選擇一個畫質，工具將會嘗試錄製低於等於這個畫質的串流。",
+		"qualityPlaceholder": "請選擇一個畫質",
+		"cookies": "Cookies",
+		"cookieDescription": "請直接複製貼上，無效 cookies 將自動剔除，用於登入或 19+ 直播間，非必填。"
+	},
+	"PopkonTv": {
+		"platform": "PopkonTV",
+		"quality": "優先錄製畫質",
+		"qualityDescription": "選擇一個畫質，工具將會嘗試錄製低於等於這個畫質的串流。",
+		"qualityPlaceholder": "請選擇一個畫質",
+		"accessToken": "Access Token",
+		"accessTokenDescription": "選填，用於 PopkonTV 播放 API 驗證的 Bearer Access Token。",
+		"partnerCode": "Partner Code",
+		"partnerCodeDescription": "PopkonTV 合作夥伴代碼，預設為 P-00001。",
+		"cookies": "Cookies",
+		"cookieDescription": "請直接複製貼上，無效 cookies 將自動剔除，非必填。"
+	},
+	"Chzzk": {
+		"platform": "CHZZK",
+		"quality": "優先錄製畫質",
+		"qualityDescription": "選擇一個畫質，工具將會嘗試錄製低於等於這個畫質的串流。",
+		"qualityPlaceholder": "請選擇一個畫質",
+		"cookies": "Cookies",
+		"cookieDescription": "請直接複製貼上，無效 cookies 將自動剔除，用於登入或 19+ 直播間，非必填。"
+	}
+}

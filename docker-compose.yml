@@ -10,14 +10,14 @@ services:
       - TZ=Asia/Taipei
       # Optional: override default login secret (default: stream-rec)
       # - LOGIN_SECRET=your-secret
-      # Optional: override download path inside container
       - DOWNLOAD_PATH=/app/data
     volumes:
       - ./config:/app/config
       - ./data:/app/data
 
   frontend:
-    image: streamrec/stream-rec-front:latest
+    image: sa0jsm/stream-rec-front:latest
+    build: ./frontend
     container_name: stream-rec-frontend
     restart: unless-stopped
     ports:
