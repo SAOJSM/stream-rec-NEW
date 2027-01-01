@@ -1,15 +1,20 @@
-FROM gradle:9.2.0-jdk21-alpine AS builder
+FROM eclipse-temurin:21-jdk AS builder
 WORKDIR /app
+
 COPY . .
 
-# Build the application
-RUN gradle stream-rec:build -x test --no-daemon
+# Build using the repository's Gradle wrapper to keep versions consistent
+RUN chmod +x gradlew && ./gradlew :stream-rec:build -x test --no-daemon
 
 FROM debian:stable-slim
 WORKDIR /app
 
+# Build arguments for reproducible installs (override as needed)
+ARG STREAMLINK_VERSION=latest
+ARG TTVLOL_PLUGIN_URL=https://github.com/2bc4/streamlink-ttvlol/releases/latest/download/twitch.py
+
 # Set timezone (can be overridden at runtime)
-ENV TZ=Europe/Paris
+ENV TZ=Asia/Taipei
 ENV LANG=C.UTF-8
 
 RUN apt-get update -y && \
@@ -20,27 +25,18 @@ RUN apt-get update -y && \
         tzdata \
         curl \
         ca-certificates \
-        default-jdk-headless \
-        rclone \
+        openjdk-21-jre-headless \
         ffmpeg && \
     # Create virtual environment for Python packages
     python3 -m venv /opt/venv && \
-    /opt/venv/bin/pip install --no-cache-dir streamlink && \
+    if [ "$STREAMLINK_VERSION" = "latest" ]; then \
+        /opt/venv/bin/pip install --no-cache-dir streamlink; \
+    else \
+        /opt/venv/bin/pip install --no-cache-dir "streamlink==${STREAMLINK_VERSION}"; \
+    fi && \
     # Install streamlink twitch plugin
     mkdir -p /root/.local/share/streamlink/plugins && \
-    curl -L -o /root/.local/share/streamlink/plugins/twitch.py \
-        'https://github.com/2bc4/streamlink-ttvlol/releases/latest/download/twitch.py' && \
-    # Install strev with architecture check
-    ARCH=$(uname -m) && \
-    if [ "$ARCH" = "x86_64" ]; then \
-        URL="https://github.com/hua0512/rust-srec/releases/latest/download/strev-linux-amd64"; \
-    elif [ "$ARCH" = "aarch64" ]; then \
-        URL="https://github.com/hua0512/rust-srec/releases/latest/download/strev-linux-arm64"; \
-    else \
-        echo "Unsupported architecture: $ARCH" && exit 1; \
-    fi && \
-    curl -L $URL -o /usr/local/bin/strev && \
-    chmod +x /usr/local/bin/strev && \
+    curl -fSL -o /root/.local/share/streamlink/plugins/twitch.py "$TTVLOL_PLUGIN_URL" && \
     # Clean up to reduce image size
     apt-get clean && \
     rm -rf /tmp/* /var/lib/apt/lists/* /var/tmp/* /var/log/* /usr/share/man /usr/share/doc

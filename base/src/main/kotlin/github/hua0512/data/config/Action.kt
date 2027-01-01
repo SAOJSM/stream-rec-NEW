@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2024 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2024 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -26,7 +26,6 @@
 
 package github.hua0512.data.config
 
-import github.hua0512.data.dto.RcloneConfigDTO
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -48,20 +47,6 @@ sealed class Action {
     override val enabled: Boolean = true,
   ) : Action()
 
-
-  /**
-   * Rclone action
-   * @author hua0512
-   * @date : 2024/2/13 13:26
-   */
-  @Serializable
-  @SerialName("rclone")
-  data class RcloneAction(
-    override var rcloneOperation: String = "",
-    override var remotePath: String = "",
-    override var args: List<String> = emptyList(),
-    override val enabled: Boolean = true,
-  ) : Action(), RcloneConfigDTO
 
   @Serializable
   @SerialName("remove")

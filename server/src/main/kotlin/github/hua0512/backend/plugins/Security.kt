@@ -11,7 +11,7 @@ import io.ktor.server.response.*
 
 
 const val jwtAudience = "stream-rec"
-const val jwtDomain = "https://github.com/hua0512/stream-rec/"
+const val jwtDomain = "/"
 internal val jwtSecret by lazy { LocalDataSource.getJwtSecret() }
 const val jwtRealm = "stream-rec-jwt-realm"
 

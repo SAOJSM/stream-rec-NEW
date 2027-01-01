@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2024 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2024 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -70,37 +70,6 @@ class Converters {
   }
 
   @TypeConverter
-  fun fromHuyaGlobalConfig(value: String?): HuyaConfigGlobal? {
-    return value?.let { json.decodeFromString(it) }
-  }
-
-  @TypeConverter
-  fun toHuyaGlobalConfig(value: HuyaConfigGlobal?): String? {
-    return value?.let { json.encodeToString(it) }
-  }
-
-
-  @TypeConverter
-  fun fromDouyinGlobalConfig(value: String?): DouyinConfigGlobal? {
-    return value?.let { json.decodeFromString(it) }
-  }
-
-  @TypeConverter
-  fun toDouyinGlobalConfig(value: DouyinConfigGlobal?): String? {
-    return value?.let { json.encodeToString(it) }
-  }
-
-  @TypeConverter
-  fun fromDouyuGlobalConfig(value: String?): DouyuConfigGlobal? {
-    return value?.let { json.decodeFromString(it) }
-  }
-
-  @TypeConverter
-  fun toDouyuGlobalConfig(value: DouyuConfigGlobal?): String? {
-    return value?.let { json.encodeToString(it) }
-  }
-
-  @TypeConverter
   fun fromTwitchGlobalConfig(value: String?): TwitchConfigGlobal? {
     return value?.let { json.decodeFromString(it) }
   }
@@ -117,16 +86,6 @@ class Converters {
 
   @TypeConverter
   fun toPandaTvGlobalConfig(value: PandaTvConfigGlobal?): String? {
-    return value?.let { json.encodeToString(it) }
-  }
-
-  @TypeConverter
-  fun fromWeiboGlobalConfig(value: String?): WeiboConfigGlobal? {
-    return value?.let { json.decodeFromString(it) }
-  }
-
-  @TypeConverter
-  fun toWeiboGlobalConfig(value: WeiboConfigGlobal?): String? {
     return value?.let { json.encodeToString(it) }
   }
 

@@ -1,0 +1,17 @@
+services:
+  stream-rec:
+    image: sa0jsm/stream-rec:latest
+    build: .
+    container_name: stream-rec
+    restart: unless-stopped
+    ports:
+      - "12555:12555"
+    environment:
+      - TZ=Asia/Taipei
+      # Optional: override default login secret
+      # - LOGIN_SECRET=your-secret
+      # Optional: override download path inside container
+      # - DOWNLOAD_PATH=/app/data
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data

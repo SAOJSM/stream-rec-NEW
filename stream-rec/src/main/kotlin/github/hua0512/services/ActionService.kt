@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -30,8 +30,6 @@ import github.hua0512.app.App
 import github.hua0512.data.config.Action
 import github.hua0512.data.config.Action.*
 import github.hua0512.data.stream.StreamData
-import github.hua0512.data.upload.UploadAction
-import github.hua0512.data.upload.UploadConfig
 import github.hua0512.data.upload.UploadData
 import github.hua0512.utils.*
 import github.hua0512.utils.process.InputSource
@@ -93,18 +91,6 @@ class ActionService(private val app: App, private val uploadService: UploadServi
     }
 
     when (this) {
-      is RcloneAction -> {
-        UploadAction(
-          time = kotlin.time.Clock.System.now().toEpochMilliseconds(),
-          files = dataList,
-          uploadConfig = UploadConfig.RcloneConfig(
-            rcloneOperation = this.rcloneOperation,
-            remotePath = this.remotePath,
-            args = this.args
-          )
-        ).let { uploadService.upload(it) }
-      }
-
       is CommandAction -> {
         this.apply {
           logger.info("Running command action : $this")

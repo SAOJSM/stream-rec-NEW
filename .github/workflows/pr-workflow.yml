@@ -1,21 +1,46 @@
 name: ci - pr workflow
+
 on:
   workflow_dispatch:
   pull_request:
     branches:
       - 'main'
       - 'dev'
+
 jobs:
-  build_pr:
+  build_and_test:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and test
+        run: ./gradlew :stream-rec:build --no-daemon
+
+  build_docker_pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build
+      - name: Build Docker image
         uses: docker/build-push-action@v6
         with:
+          context: .
           platforms: linux/amd64
-          build-args: |
-            BUILDKIT_CONTEXT_KEEP_GIT_DIR=1
-          outputs: type=image,name=${{ env.REGISTRY_IMAGE }},push=false
+          push: false
+          tags: stream-rec:pr-${{ github.event.pull_request.number || github.run_id }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

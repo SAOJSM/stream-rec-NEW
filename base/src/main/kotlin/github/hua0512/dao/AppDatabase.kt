@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -78,13 +78,14 @@ import github.hua0512.data.user.UserEntity
     AutoMigration(from = 9, to = 10),
     AutoMigration(from = 10, to = 11),
     AutoMigration(from = 13, to = 14),
+    AutoMigration(from = 14, to = 15, spec = Migrate14To15::class),
   ]
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
   companion object {
-    const val DATABASE_VERSION = 14
+    const val DATABASE_VERSION = 15
   }
 
   abstract fun getConfigDao(): AppConfigDao

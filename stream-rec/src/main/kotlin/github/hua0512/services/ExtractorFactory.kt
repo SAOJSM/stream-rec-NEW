@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,13 +29,8 @@ package github.hua0512.services
 import github.hua0512.app.App
 import github.hua0512.plugins.base.Extractor
 import github.hua0512.plugins.base.IExtractorFactory
-import github.hua0512.plugins.douyin.download.DouyinStrevExtractor
-import github.hua0512.plugins.douyu.download.DouyuExtractor
-import github.hua0512.plugins.huya.download.HuyaExtractor
-import github.hua0512.plugins.huya.download.HuyaExtractorV2
 import github.hua0512.plugins.pandatv.download.PandaTvExtractor
 import github.hua0512.plugins.twitch.download.TwitchExtractor
-import github.hua0512.plugins.weibo.download.WeiboExtractor
 import github.hua0512.utils.mainLogger
 import io.ktor.client.*
 import io.ktor.http.*
@@ -47,22 +42,13 @@ class ExtractorFactory(val app: App, val client: HttpClient, val json: Json) : I
 
 
   val extractors = mapOf<String, KClass<*>>(
-    "live.douyin.com" to DouyinStrevExtractor::class,
-    "www.douyu.com" to DouyuExtractor::class,
-    "www.huya.com" to HuyaExtractor::class,
     "www.pandalive.co" to PandaTvExtractor::class,
     "www.twitch.tv" to TwitchExtractor::class,
-    "www.weibo.com" to WeiboExtractor::class,
   )
 
 
   override fun getExtractorFromUrl(url: String, params: Map<String, List<String>>?): Extractor? {
-
-    if (url.contains("huya.com") && params?.get("type")?.firstOrNull() == "mobileApi") {
-      return HuyaExtractorV2(client, json, url)
-    }
-
-    // for example live.douyin.com
+    // for example www.twitch.tv
     val host = Url(url).host
 
     mainLogger.debug("host : $host")

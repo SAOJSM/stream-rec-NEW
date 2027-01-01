@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,7 +25,7 @@
  */
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_5
 
 plugins {
   alias(libs.plugins.kotlin.jvm)
@@ -38,16 +38,13 @@ allprojects {
     configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
       compilerOptions {
         freeCompilerArgs.addAll(
-          "-Xno-call-assertions",
-          "-Xno-param-assertions",
-          "-Xno-receiver-assertions",
           "-opt-in=kotlin.RequiresOptIn",
           "-opt-in=kotlin.time.ExperimentalTime",
           "-opt-in=kotlinx.serialization.ExperimentalSerializationApi",
           "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi"
         )
         progressiveMode = true
-        apiVersion.set(KOTLIN_2_2)
+        apiVersion.set(KOTLIN_2_5)
         jvmTarget.set(JvmTarget.JVM_21)
       }
     }

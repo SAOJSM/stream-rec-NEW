@@ -1,79 +1,81 @@
 <h4 align="right">
-  <strong>English</strong> | <a href="https://github.com/hua0512/stream-rec/blob/main/docs/README_zh.md">简体中文</a>
+  <strong>English</strong> | <a href="docs/README_zh-TW.md">繁體中文</a>
 </h4>
 
-<div style="display: flex; align-items: center;">
-  <h1 style="flex: 1;">Stream-rec</h1>
- <a href="https://www.buymeacoffee.com/hua0512"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Coffee&emoji=🍘&slug=devvie&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" height="40px" /></a>
-</div>
+# Stream-rec
 
-Stream-rec is an automatic stream recording tool for various streaming services.
+**Stream-rec** is an automated live stream and danmu (bullet comment) recording tool powered by [Kotlin](https://kotlinlang.org/), [Ktor](https://ktor.io/), [FFmpeg](https://ffmpeg.org/), and [SQLite](https://www.sqlite.org/index.html).
 
-It's powered by Kotlin, [Ktor](https://ktor.io/), and [ffmpeg](https://ffmpeg.org/).
+This repository (`SAOJSM/stream-rec-NEW`) maintains a streamlined fork focused on international streaming platforms, updated dependencies, and container deployment.
 
-# Features
+## Features
 
-- Automatic stream recording, with configurable quality and format.
-- Automatic file naming based on the stream title and start time.
-- Automatic Danmu(Bullet comments) recording
-- Persistent storage of stream and upload information (using SQLite)
-- Integration with [Rclone](https://rclone.org/) for uploading to cloud storage
-- Configurable via web interface.
-- Docker support
-- FLV AVC fix support
+- **Automated Recording** — Monitors live channels and records streams with configurable quality, output path, format, concurrency limits, and segmentation (by duration or file size).
+- **Smart File Naming** — Dynamically names output files using streamer name, stream title, platform, and start timestamp.
+- **Danmu (Bullet Comment) Recording** — Automatically captures live chat/danmu in XML format.
+- **Stream Processing & Repair** — Built-in FLV AVC and HLS parsing/repair support.
+- **Post-Processing Actions** — Supports post-recording `command`, `move`, `copy`, and `remove` actions (built-in Rclone upload support has been removed in favor of external upload tools).
+- **Persistent Storage** — Uses [SQLite](https://www.sqlite.org/index.html) (via AndroidX Room) to persist streamer configurations and recording records.
+- **Web API & Backend** — Built with Ktor for managing streamers, global settings, engines, and logs.
+- **Docker Ready** — Multi-architecture Docker images (`amd64` and `arm64`) with FFmpeg and Streamlink pre-installed.
 
-# Supported streaming services
+## Supported Platforms
 
-|  Service  | Recording | Danmu |                                 Url format                                 |
-|:---------:|:---------:|:-----:|:--------------------------------------------------------------------------:|
-|  Douyin   |     ✅     |   ✅   |                    `https://live.douyin.com/{douyinId}`                    |
-|   Douyu   |     ✅     |   ✅   |                       `https://www.douyu.com/{room}`                       |
-|   Huya    |     ✅     |   ✅   |                       `https://www.huya.com/{room}`                        |
-|  PandaTV  |     ✅     |   ✅   |                 `https://www.pandalive.co.kr/play/{room}`                  |
-|  Twitch   |     ✅     |   ✅   |                       `https://www.twitch.tv/{room}`                       |
-|   Weibo   |     ✅     |   ❌   | `https://weibo.com/u/{uid}` or  `https://weibo.com/l/wblive/p/show/{room}` |     
-| AfreecaTv |     ❌     |   ❌   |                                                                            |
-| Bilibili  |     ❌     |   ❌   |                                                                            |
-| Niconico  |     ❌     |   ❌   |                                                                            |
-|  Youtube  |     ❌     |   ❌   |                                                                            |
+| Platform | Recording | Danmu | URL Format |
+|:--------:|:---------:|:-----:|:-----------|
+| Twitch   | ✅ | ✅ | `https://www.twitch.tv/{room}` |
+| PandaTV  | ✅ | ✅ | `https://www.pandalive.co.kr/play/{room}` |
 
-- More services will be supported in the future (if I have time, PRs are welcomed).
+> **Changes in v0.8.0:**
+> - Removed support for Chinese streaming platforms (Douyin, Douyu, Huya, Weibo) and their platform-specific dependencies (`tars-core`, `protobuf`, `nashorn-core`, `strev`).
+> - Removed built-in Rclone uploader support (`RcloneUploader`, `RcloneAction`, `RcloneConfig`, and Docker `rclone` package).
 
-# Screenshots
+## Quick Start
 
-![login.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/login.png)
-![dashboard.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/dashboard.png)
-![streamers.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/streamers.png)
+### Docker
 
-# Documentation
+Pull from Docker Hub ([`sa0jsm/stream-rec`](https://hub.docker.com/r/sa0jsm/stream-rec)):
 
-Please refer to the [documentation](https://stream-rec.github.io/docs/) for more information.
+```bash
+docker run -d \
+  --name stream-rec \
+  -p 12555:12555 \
+  -e TZ=Asia/Taipei \
+  -e LOGIN_SECRET=your_secret_password \
+  -v /path/to/config:/app/config \
+  -v /path/to/data:/app/data \
+  sa0jsm/stream-rec:latest
+```
 
-# Contributing
+Or use the included [docker-compose.yml](docker-compose.yml):
 
-Contributions are welcome! If you have any ideas, suggestions, or bug reports, please feel free to open an issue or a
-pull request.
+```bash
+docker compose up -d
+```
 
-# License
+### Build from Source
+
+Requires **JDK 21** (uses the included Gradle wrapper):
+
+```bash
+./gradlew :stream-rec:build
+```
+
+The runnable JAR will be generated at `stream-rec/build/libs/stream-rec.jar`.
+
+## Contributing
+
+Issues and pull requests are welcome at [SAOJSM/stream-rec-NEW](https://github.com/SAOJSM/stream-rec-NEW).
+
+## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-# Credits
+## Credits
 
-- [Ktor](https://ktor.io/)
 - [Kotlin](https://kotlinlang.org/)
+- [Ktor](https://ktor.io/)
 - [FFmpeg](https://ffmpeg.org/)
-- [Sqlite](https://www.sqlite.org/index.html)
-- [Rclone](https://rclone.org/)
+- [SQLite](https://www.sqlite.org/index.html)
 - [Streamlink](https://streamlink.github.io/)
 - [ykdl](https://github.com/SeaHOH/ykdl)
-
-## Star History
-
-<a href="https://star-history.com/#stream-rec/stream-rec&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date" />
- </picture>
-</a>

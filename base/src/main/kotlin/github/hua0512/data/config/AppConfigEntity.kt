@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -68,18 +68,10 @@ data class AppConfigEntity(
   val maxConcurrentUploads: Int = 3,
   @ColumnInfo(name = "deleteFilesAfterUpload")
   val deleteFilesAfterUpload: Boolean = false,
-  @ColumnInfo(name = "huyaConfig")
-  val huyaConfig: HuyaConfigGlobal = HuyaConfigGlobal(),
-  @ColumnInfo(name = "douyinConfig")
-  val douyinConfig: DouyinConfigGlobal = DouyinConfigGlobal(),
-  @ColumnInfo(name = "douyuConfig")
-  val douyuConfig: DouyuConfigGlobal = DouyuConfigGlobal(),
   @ColumnInfo(name = "twitchConfig")
   val twitchConfig: TwitchConfigGlobal = TwitchConfigGlobal(),
   @ColumnInfo(name = "pandaTvConfig")
   val pandaTvConfig: PandaTvConfigGlobal = PandaTvConfigGlobal(),
-  @ColumnInfo(name = "weiboConfig", defaultValue = "{}")
-  val weiboConfig: WeiboConfigGlobal = WeiboConfigGlobal(),
   @ColumnInfo(name = "tlsVerification", defaultValue = "1")
   val tlsVerification: Boolean = true,
 )

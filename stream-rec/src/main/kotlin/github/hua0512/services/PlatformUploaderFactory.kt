@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2024 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2024 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,9 +29,7 @@ package github.hua0512.services
 import github.hua0512.app.App
 import github.hua0512.data.upload.UploadConfig
 import github.hua0512.data.upload.UploadConfig.NoopConfig
-import github.hua0512.data.upload.UploadConfig.RcloneConfig
 import github.hua0512.plugins.upload.NoopUploader
-import github.hua0512.plugins.upload.RcloneUploader
 
 /**
  * Platform uploader factory.
@@ -50,7 +48,6 @@ object PlatformUploaderFactory {
    * @throws IllegalArgumentException If the upload configuration is invalid.
    */
   fun create(app: App, config: UploadConfig) = when (config) {
-    is RcloneConfig -> RcloneUploader(app, config)
     is NoopConfig -> NoopUploader(app)
   }
 

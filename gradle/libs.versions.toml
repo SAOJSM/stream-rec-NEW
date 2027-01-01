@@ -1,15 +1,13 @@
 [versions]
-ktor = "3.3.3"
-ktor-test = "2.3.13"
-ksp = "2.3.3"
-kotlin = "2.2.21"
-kotlin-atomicfu = "0.29.0"
-kotlin-coroutines = "1.10.2"
-logback = "1.5.21"
-dagger = "2.57.2"
-protobuf = "4.33.1"
-androidx-room = "2.8.4"
-androidx-sqlite = "2.6.2"
+ktor = "3.6.3"
+ksp = "2.3.16"
+kotlin = "2.5.0"
+kotlin-atomicfu = "0.33.0"
+kotlin-coroutines = "1.11.0"
+logback = "1.6.10"
+dagger = "2.61"
+androidx-room = "2.8.5"
+androidx-sqlite = "2.7.1"
 
 [libraries]
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "androidx-room" }
@@ -21,8 +19,6 @@ androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", 
 androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "androidx-sqlite" }
 
 at-favre-lib-bcrypt = "at.favre.lib:bcrypt:0.10.2"
-
-com-tencent-tars-core = "com.tencent.tars:tars-core:1.7.4"
 
 io-exoquery-pprint = "io.exoquery:pprint-kotlin-kmp:3.0.0"
 
@@ -50,9 +46,9 @@ io-ktor-server-auto-head-response = { module = "io.ktor:ktor-server-auto-head-re
 io-ktor-server-partial-content = { module = "io.ktor:ktor-server-partial-content", version.ref = "ktor" }
 io-ktor-server-websockets-jvm = { module = "io.ktor:ktor-server-websockets-jvm", version.ref = "ktor" }
 io-ktor-server-netty-jvm = { module = "io.ktor:ktor-server-netty-jvm", version.ref = "ktor" }
-io-ktor-server-tests-jvm = { module = "io.ktor:ktor-server-tests-jvm", version.ref = "ktor-test" }
+io-ktor-server-test-host-jvm = { module = "io.ktor:ktor-server-test-host-jvm", version.ref = "ktor" }
 
-io-kotest-kotest-runner-junit5 = "io.kotest:kotest-runner-junit5:6.0.5"
+io-kotest-kotest-runner-junit5 = "io.kotest:kotest-runner-junit5:6.3.0"
 
 io-lindstrom-m3u8-parser = "io.lindstrom:m3u8-parser:0.30"
 
@@ -61,29 +57,23 @@ org-jetbrains-kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-j
 com-google-dagger-dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
 com-google-dagger-dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 
-com-google-protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobuf" }
-com-google-protobuf-protobuf-java-util = { module = "com.google.protobuf:protobuf-java-util", version.ref = "protobuf" }
-com-google-protobuf-protobuf-kotlin-lite = { module = "com.google.protobuf:protobuf-kotlin-lite", version.ref = "protobuf" }
+com-michael-bull-kotlin-result = "com.michael-bull.kotlin-result:kotlin-result:2.3.1"
 
-com-michael-bull-kotlin-result = "com.michael-bull.kotlin-result:kotlin-result:2.1.0"
-
-me-tongfei-progressbar = "me.tongfei:progressbar:0.10.1"
+me-tongfei-progressbar = "me.tongfei:progressbar:0.10.2"
 
 org-jetbrains-kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "kotlin-atomicfu" }
-org-jetbrains-kotlinx-io = "org.jetbrains.kotlinx:kotlinx-io-core:0.8.2"
+org-jetbrains-kotlinx-io = "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3"
 org-jetbrains-kotlinx-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-org-jetbrains-kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.7.1"
+org-jetbrains-kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.9.1"
 org-jetbrains-kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
 org-jetbrains-kotlinx-coroutines-debug = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-debug", version.ref = "kotlin-coroutines" }
 org-jetbrains-kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlin-coroutines" }
-org-jetbrains-kotlinx-serialization-json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0"
-org-jetbrains-kotlinx-serialization-core = "org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0"
-org-jetbrains-kotlinx-serialization-protobuf = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf:1.9.0"
-org-openjdk-nashorn-nashorn-core = "org.openjdk.nashorn:nashorn-core:15.7"
+org-jetbrains-kotlinx-serialization-json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+org-jetbrains-kotlinx-serialization-core = "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0"
 
-org-junit-jupiter-junit-jupiter = "org.junit.jupiter:junit-jupiter:6.0.1"
+org-junit-jupiter-junit-jupiter = "org.junit.jupiter:junit-jupiter:6.1.3"
 
-org-mockito-mockito-core = "org.mockito:mockito-core:5.20.0"
+org-mockito-mockito-core = "org.mockito:mockito-core:5.25.0"
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

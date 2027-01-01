@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -115,50 +115,14 @@ fun Route.extractorRoutes(factory: IExtractorFactory, json: Json) {
         put("code", 400)
       })
 
-      // only huya platform needs to call getTrueUrl at the moment
-      if (!url.contains("huya.com")) {
-        return@post call.respond(HttpStatusCode.OK, buildJsonObject {
-          put("msg", "success")
-          put("code", 200)
-          put("data", json.encodeToJsonElement(StreamInfo.serializer(), data))
-          put("headers", json.encodeToString(emptyMap<String, String>()))
-        }.also {
-          logger.debug("no need to call getTrueUrl: {}", it)
-        })
-      }
-
-      val extractor =
-        factory.getExtractorFromUrl(url, emptyMap()) ?: return@post call.respond(HttpStatusCode.OK, buildJsonObject {
-          put("msg", "No extractor found for the given url")
-          put("code", 404)
-        }.also {
-          logger.error("true url extractor not found: $it")
-        })
-
-      val initResult = extractor.prepare()
-      if (initResult.isErr) {
-        return@post call.respond(HttpStatusCode.OK, buildJsonObject {
-          put("msg", "Failed to initialize extractor, ${initResult.getError()}")
-          put("code", 500)
-        })
-      }
-
-      val trueUrl = extractor.getTrueUrl(data)
-
-      if (trueUrl.isErr) {
-        return@post call.respond(HttpStatusCode.OK, buildJsonObject {
-          put("msg", "Failed to get true url, ${trueUrl.getError()}")
-          put("code", 500)
-        })
-      }
-
+      // Currently supported platforms (Twitch, PandaTV) do not require a separate getTrueUrl step
       return@post call.respond(HttpStatusCode.OK, buildJsonObject {
         put("msg", "success")
         put("code", 200)
-        put("data", json.encodeToJsonElement(StreamInfo.serializer(), trueUrl.get()!!))
-        put("headers", json.encodeToString(extractor.getRequestHeaders()))
+        put("data", json.encodeToJsonElement(StreamInfo.serializer(), data))
+        put("headers", json.encodeToString(emptyMap<String, String>()))
       }.also {
-        logger.debug("true url : {}", it)
+        logger.debug("no need to call getTrueUrl for {}: {}", url, it)
       })
     }
 

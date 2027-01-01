@@ -33,7 +33,7 @@ dependencies {
   implementation(libs.io.ktor.server.websockets.jvm)
   implementation(libs.ch.qos.logback.classic)
   testImplementation(libs.bundles.test.jvm)
-  testImplementation(libs.io.ktor.server.tests.jvm)
+  testImplementation(libs.io.ktor.server.test.host.jvm)
 }
 
 private fun execAndCapture(vararg command: String): String {

@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -68,21 +68,6 @@ fun <T : DownloadConfig> T.fillDownloadConfig(
   val onStreamingFinished = templateConfig?.onStreamingFinished ?: streamerConfig.onStreamingFinished
 
   val platformBasedConfig = when (platform) {
-    HUYA -> DownloadConfig.HuyaDownloadConfig(
-      primaryCdn = (streamerConfig as HuyaConfigDTO).primaryCdn ?: appConfig.huyaConfig.primaryCdn,
-      sourceFormat = streamerConfig.sourceFormat ?: appConfig.huyaConfig.sourceFormat,
-    )
-
-    DOUYIN -> DownloadConfig.DouyinDownloadConfig(
-      quality = (streamerConfig as DouyinConfigDTO).quality ?: appConfig.douyinConfig.quality,
-      sourceFormat = streamerConfig.sourceFormat ?: appConfig.douyinConfig.sourceFormat,
-    )
-
-    DOUYU -> DownloadConfig.DouyuDownloadConfig(
-      cdn = (streamerConfig as DouyuConfigDTO).cdn ?: appConfig.douyuConfig.cdn,
-      quality = streamerConfig.quality ?: appConfig.douyuConfig.quality,
-    )
-
     TWITCH -> DownloadConfig.TwitchDownloadConfig(
       authToken = (streamerConfig as TwitchConfigDTO).authToken ?: appConfig.twitchConfig.authToken,
       quality = streamerConfig.quality ?: appConfig.twitchConfig.quality,
@@ -90,11 +75,6 @@ fun <T : DownloadConfig> T.fillDownloadConfig(
 
     PANDATV -> DownloadConfig.PandaTvDownloadConfig(
       quality = (streamerConfig as PandaTvConfigDTO).quality ?: appConfig.pandaTvConfig.quality,
-    )
-
-    WEIBO -> DownloadConfig.WeiboDownloadConfig(
-      sourceFormat = (streamerConfig as DownloadConfig.WeiboDownloadConfig).sourceFormat
-        ?: appConfig.weiboConfig.sourceFormat,
     )
 
     UNKNOWN -> throw UnsupportedOperationException("Platform not supported")
@@ -141,11 +121,7 @@ private fun DownloadConfig.applyCommonFields(
  * @return [GlobalPlatformConfig] streaming global platform config
  */
 fun StreamingPlatform.globalConfig(config: AppConfig): GlobalPlatformConfig = when (this) {
-  HUYA -> config.huyaConfig
-  DOUYIN -> config.douyinConfig
-  DOUYU -> config.douyuConfig
   TWITCH -> config.twitchConfig
   PANDATV -> config.pandaTvConfig
-  WEIBO -> config.weiboConfig
   else -> throw UnsupportedOperationException("Platform not supported")
 }

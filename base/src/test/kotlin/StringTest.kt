@@ -1,9 +1,9 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -33,9 +33,9 @@ import kotlin.time.Instant
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec
  *
- * Copyright (c) 2024 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2024 hua0512
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -61,7 +61,7 @@ class StringTest : FunSpec({
   test("testPlaceholderReplace") {
     val streamer = "雪乃荔荔枝"
     val title = "新人第一天开播"
-    val platform = "huya"
+    val platform = "twitch"
     val time = 1708461712L
     val instant = Instant.fromEpochSeconds(time)
 
@@ -69,19 +69,19 @@ class StringTest : FunSpec({
 
     val formatted = fileFormat.replacePlaceholders(streamer, title, platform, instant)
 
-    formatted shouldBeEqual "雪乃荔荔枝 - 新人第一天开播 - huya - 2024-02-20 21-41-52"
+    formatted shouldBeEqual "雪乃荔荔枝 - 新人第一天开播 - twitch - 2024-02-20 21-41-52"
   }
 
   test("testPlaceholderReplaceWithoutTime") {
     val streamer = "雪乃荔荔枝"
     val title = "新人第一天开播"
-    val platform = "huya"
+    val platform = "twitch"
 
     val fileFormat = "{streamer} - {title} - {platform}"
 
     val formatted = fileFormat.replacePlaceholders(streamer, title, platform)
 
-    formatted shouldBeEqual "雪乃荔荔枝 - 新人第一天开播 - huya"
+    formatted shouldBeEqual "雪乃荔荔枝 - 新人第一天开播 - twitch"
   }
 
   test("testPlaceholderReplaceWithEmptyString") {
